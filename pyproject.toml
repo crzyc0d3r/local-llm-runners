@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-llm-runners"
+version = "0.1.0"
+description = "Four ways to run LLMs locally, one interface: Ollama, LM Studio, vLLM and llama.cpp behind a single stdlib-only Runner API with auto-detection and benchmarking."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["llm", "ollama", "lm-studio", "vllm", "llama.cpp", "local", "openai-compatible"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.optional-dependencies]
+llamacpp = ["llama-cpp-python"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+llm-runners = "llm_runners.cli:main"
+
+[tool.setuptools]
+packages = ["llm_runners"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

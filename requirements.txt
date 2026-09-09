@@ -1,0 +1,14 @@
+# Runtime dependencies: NONE.
+# The library and CLI use only the Python standard library (urllib, json,
+# http.server for the test fakes).  Python 3.9+.
+
+# Test-suite
+pytest>=7
+
+# Optional extras -- install only what you actually use (all are optional):
+# llama-cpp-python           # LlamaCppInProcessRunner (lazy import); pip install -e ".[llamacpp]"
+# ollama                     # official Ollama Python client, used in the README snippet
+# openai                     # generic OpenAI-compatible client for LM Studio / vLLM / llama-server snippets
+# vllm                       # in-process vLLM (README snippet); Linux + supported GPU
+# llama-index-llms-ollama    # LlamaIndex integration for Ollama (README snippet)
+# crewai                     # CrewAI integration for Ollama (README snippet)

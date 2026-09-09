@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# environments
+.venv/
+venv/
+.env
+
+# local model files
+*.gguf
+*.safetensors
+
+# editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
