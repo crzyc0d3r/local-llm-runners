@@ -1,6 +1,8 @@
-# local-llm-runners
+# Local LLM runners
 
 **Four ways to run LLMs locally, one interface.**
+
+[Run the project](#run-it) · [Code map](#code-map)
 
 A zero-dependency Python client library and CLI that talks to the four most
 common local LLM runtimes through a single `Runner` interface, auto-detects
@@ -297,86 +299,31 @@ loads the model first (`warmup=False` / `--no-warmup` to skip). Runs are sequent
 
 | File | Responsibility |
 |---|---|
-| `llm_runners/__init__.py` | Public API re-exports and `__version__` |
-| `llm_runners/base.py` | `Runner` ABC (`is_available`, `list_models`, `generate`, `chat`), `GenerationResult`, `StreamChunk`, `TokenStream` (the shared streaming iterator that measures TTFT and throughput), `compute_tokens_per_s`, message normalisation |
-| `llm_runners/http.py` | stdlib HTTP: JSON GET/POST with timeouts, SSE and NDJSON line streaming (`parse_sse`, `parse_ndjson`), the exception hierarchy, proxy bypass for local servers |
-| `llm_runners/openai_compat.py` | `OpenAICompatibleRunner`: `/v1/models`, `/v1/chat/completions` (SSE streaming with a usage trailer), `/v1/completions`, optional bearer token |
-| `llm_runners/ollama.py` | `OllamaRunner`: native `/api/tags`, `/api/generate`, `/api/chat`, NDJSON streaming, `eval_count`/`prompt_eval_count` to token counts, durations in `extra` |
-| `llm_runners/lmstudio.py` | `LMStudioRunner` - OpenAI-compatible defaults for LM Studio (port 1234, `LMSTUDIO_BASE_URL`) |
-| `llm_runners/vllm.py` | `VLLMRunner` - OpenAI-compatible defaults for vLLM (port 8000, `VLLM_BASE_URL`, `VLLM_API_KEY`) |
-| `llm_runners/llamacpp.py` | `LlamaCppServerRunner` (llama-server, port 8080) and `LlamaCppInProcessRunner` (lazy `llama_cpp` import, `Llama(model_path=...)` / `Llama.from_pretrained(...)`) |
-| `llm_runners/registry.py` | `RUNNERS` registry, `get_runner`, `base_url_for`, `probe`/`probe_all`/`detect` (concurrent probing), environment-variable overrides, `register` |
-| `llm_runners/bench.py` | `run_benchmark`/`benchmark_runner`, `BenchRun`/`BenchSummary` aggregates, `format_table` (generic ASCII table) and `format_bench_table`, JSON export |
-| `llm_runners/cli.py` | argparse CLI: `detect`, `models`, `ask`, `bench`, `setup`; the setup snippets live here as `SETUP_SNIPPETS` |
-| `llm_runners/__main__.py` | `python -m llm_runners` entry point |
-| `tests/fake_servers.py` | `FakeOpenAIServer` and `FakeOllamaServer` built on `http.server`: random free ports, background thread, request log, SSE/NDJSON streaming, error and timeout knobs |
-| `tests/test_runners.py` | end-to-end tests against the fakes: parsing, both runners in both modes, timing fields, error handling and timeouts, registry overrides, benchmark, in-process llama.cpp (stubbed), CLI in-process and via subprocess |
-| `tests/__init__.py` | makes `tests.fake_servers` importable |
-| `conftest.py` | pytest fixtures: fake servers, a dead port, environment isolation |
-| `examples/quickstart.py` | detect a runtime, ask once, stream once (`DEMO_FAKES=1` uses the fakes) |
-| `examples/same_prompt_everywhere.py` | the same prompt through every running runtime, then a comparison table |
-| `pyproject.toml` | packaging metadata (no dependencies), the `llm-runners` console script, pytest config |
-| `requirements.txt` | pytest for the tests; optional extras listed as comments |
-| `.gitignore` | Python build artefacts, virtualenvs, local model files |
+| [`llm_runners/__init__.py`](llm_runners/__init__.py) | Public API re-exports and `__version__` |
+| [`llm_runners/base.py`](llm_runners/base.py) | `Runner` ABC (`is_available`, `list_models`, `generate`, `chat`), `GenerationResult`, `StreamChunk`, `TokenStream` (the shared streaming iterator that measures TTFT and throughput), `compute_tokens_per_s`, message normalisation |
+| [`llm_runners/http.py`](llm_runners/http.py) | stdlib HTTP: JSON GET/POST with timeouts, SSE and NDJSON line streaming (`parse_sse`, `parse_ndjson`), the exception hierarchy, proxy bypass for local servers |
+| [`llm_runners/openai_compat.py`](llm_runners/openai_compat.py) | `OpenAICompatibleRunner`: `/v1/models`, `/v1/chat/completions` (SSE streaming with a usage trailer), `/v1/completions`, optional bearer token |
+| [`llm_runners/ollama.py`](llm_runners/ollama.py) | `OllamaRunner`: native `/api/tags`, `/api/generate`, `/api/chat`, NDJSON streaming, `eval_count`/`prompt_eval_count` to token counts, durations in `extra` |
+| [`llm_runners/lmstudio.py`](llm_runners/lmstudio.py) | `LMStudioRunner` - OpenAI-compatible defaults for LM Studio (port 1234, `LMSTUDIO_BASE_URL`) |
+| [`llm_runners/vllm.py`](llm_runners/vllm.py) | `VLLMRunner` - OpenAI-compatible defaults for vLLM (port 8000, `VLLM_BASE_URL`, `VLLM_API_KEY`) |
+| [`llm_runners/llamacpp.py`](llm_runners/llamacpp.py) | `LlamaCppServerRunner` (llama-server, port 8080) and `LlamaCppInProcessRunner` (lazy `llama_cpp` import, `Llama(model_path=...)` / `Llama.from_pretrained(...)`) |
+| [`llm_runners/registry.py`](llm_runners/registry.py) | `RUNNERS` registry, `get_runner`, `base_url_for`, `probe`/`probe_all`/`detect` (concurrent probing), environment-variable overrides, `register` |
+| [`llm_runners/bench.py`](llm_runners/bench.py) | `run_benchmark`/`benchmark_runner`, `BenchRun`/`BenchSummary` aggregates, `format_table` (generic ASCII table) and `format_bench_table`, JSON export |
+| [`llm_runners/cli.py`](llm_runners/cli.py) | argparse CLI: `detect`, `models`, `ask`, `bench`, `setup`; the setup snippets live here as `SETUP_SNIPPETS` |
+| [`llm_runners/__main__.py`](llm_runners/__main__.py) | `python -m llm_runners` entry point |
+| [`tests/fake_servers.py`](tests/fake_servers.py) | `FakeOpenAIServer` and `FakeOllamaServer` built on `http.server`: random free ports, background thread, request log, SSE/NDJSON streaming, error and timeout knobs |
+| [`tests/test_runners.py`](tests/test_runners.py) | end-to-end tests against the fakes: parsing, both runners in both modes, timing fields, error handling and timeouts, registry overrides, benchmark, in-process llama.cpp (stubbed), CLI in-process and via subprocess |
+| [`tests/__init__.py`](tests/__init__.py) | makes `tests.fake_servers` importable |
+| [`conftest.py`](conftest.py) | pytest fixtures: fake servers, a dead port, environment isolation |
+| [`examples/quickstart.py`](examples/quickstart.py) | detect a runtime, ask once, stream once (`DEMO_FAKES=1` uses the fakes) |
+| [`examples/same_prompt_everywhere.py`](examples/same_prompt_everywhere.py) | the same prompt through every running runtime, then a comparison table |
+| [`pyproject.toml`](pyproject.toml) | packaging metadata (no dependencies), the `llm-runners` console script, pytest config |
+| [`requirements.txt`](requirements.txt) | pytest for the tests; optional extras listed as comments |
+| [`.gitignore`](.gitignore) | Python build artefacts, virtualenvs, local model files |
 
 ## How the pieces fit together
 
-```mermaid
-flowchart LR
-    subgraph callers["Callers"]
-        CLI["cli.py / __main__.py<br/>detect · models · ask · bench · setup"]
-        APP["your code<br/>examples/quickstart.py"]
-    end
-
-    subgraph lib["llm_runners (stdlib only)"]
-        REG["registry.py<br/>RUNNERS · detect() · get_runner()<br/>env overrides"]
-        BENCH["bench.py<br/>run_benchmark() · format_table()"]
-        BASE["base.py<br/>Runner ABC · GenerationResult · TokenStream"]
-        OAI["openai_compat.py<br/>OpenAICompatibleRunner"]
-        OLL["ollama.py<br/>OllamaRunner"]
-        LMS["lmstudio.py"]
-        VLL["vllm.py"]
-        LCP["llamacpp.py<br/>server + in-process"]
-        HTTP["http.py<br/>JSON · SSE · NDJSON · errors"]
-    end
-
-    subgraph servers["Local runtimes"]
-        S1["Ollama<br/>:11434 /api/*"]
-        S2["LM Studio<br/>:1234/v1"]
-        S3["vLLM<br/>:8000/v1"]
-        S4["llama-server<br/>:8080/v1"]
-        S5["llama_cpp<br/>(in-process, optional)"]
-    end
-
-    subgraph tests["tests/"]
-        T["test_runners.py"]
-        F["fake_servers.py<br/>FakeOpenAIServer · FakeOllamaServer"]
-    end
-
-    CLI --> REG
-    CLI --> BENCH
-    APP --> REG
-    BENCH --> BASE
-    REG --> OLL
-    REG --> LMS
-    REG --> VLL
-    REG --> LCP
-    LMS --> OAI
-    VLL --> OAI
-    LCP --> OAI
-    OAI --> BASE
-    OLL --> BASE
-    BASE --> HTTP
-    OLL -- "NDJSON" --> S1
-    LMS -- "SSE" --> S2
-    VLL -- "SSE" --> S3
-    LCP -- "SSE" --> S4
-    LCP -. "lazy import" .-> S5
-    T --> F
-    T --> REG
-    F -. "random localhost ports" .-> OAI
-    F -. "random localhost ports" .-> OLL
-```
+![Local LLM runners · Architecture and data flow](docs/architecture.svg)
 
 Request flow for `python -m llm_runners ask "hi" --stream`: the CLI asks the registry for a runner (explicit `--runner`,
 else the first one `detect()` finds), the runner resolves a model (`--model`, then `default_model`, then the first
