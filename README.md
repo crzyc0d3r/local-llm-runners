@@ -261,8 +261,8 @@ ollama.chat("hi", num_ctx=8192, keep_alive="10m", top_p=0.9)
 
 `GenerationResult` fields: `text`, `model`, `runner`, `prompt_tokens`, `completion_tokens`, `ttft_s`, `total_s`,
 `tokens_per_s`, `chunks`, `tokens_estimated` (True when the server did not report token counts and the streamed chunks
-were counted instead), `extra`, `raw`. `tokens_per_s` is the decode rate `(tokens - 1) / (total - ttft)` when streaming,
-`tokens / total` otherwise.
+were counted instead), `extra`, `raw`. For $`N`$ output tokens, total time $`T`$ and time to first token $`t_1`$ in seconds,
+`tokens_per_s` is $`(N-1)/(T-t_1)`$ when streaming and $`N/T`$ otherwise.
 
 Errors are all subclasses of `RunnerError`: `ConnectionFailed` (with `RunnerTimeout` for timeouts), `HTTPFailed`
 (`.status`, `.body`), `BadResponse` (not the JSON we expected) and `ServerError` (in-band `{"error": ...}`).
